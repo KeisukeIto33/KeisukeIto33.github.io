@@ -97,6 +97,18 @@
   .section-gap {
     margin-top: 52px;
   }
+  /* Link row under a paper: Abstract | Paper | NBER WP */
+  .paper-links {
+    font-size: 14px;
+    color: #5f6368;
+    margin-top: 6px;
+  }
+  .paper-links a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+  .paper-links a:hover { text-decoration: underline; }
+  .paper-abstract[hidden] { display: none; }
 
   /* ── Footer ── */
   footer {
@@ -137,10 +149,25 @@
 
   <div class="paper">
     <div class="paper-title">
-      The Competitive Effects of Vertical Integration Under Incomplete Hedging
+      Competitive Effects of Vertical Integration Under Uncertainty and Incomplete Insurance
     </div>
     <div class="paper-note">
-      with Ali Hortaçsu and Eric Richert (2026). [Draft available soon]
+      NBER Working Paper #36073, November 2026 (with Ali Hortaçsu and Eric Richert).
+    </div>
+    <div class="paper-links">
+      <a href="#" class="abstract-toggle" data-target="abs-vi">Abstract</a> |
+      <a href="files/Hortacsu_Ito_Richert_Vertical_Integration.pdf">Paper</a> |
+      <a href="https://www.nber.org/papers/w36073">NBER WP</a>
+    </div>
+    <div class="paper-abstract" id="abs-vi" hidden>
+      Vertical integration is often thought to mitigate market power in electricity markets, since
+      integrated generators serving retail demand have less incentive to raise wholesale prices. We
+      show integration can be anti-competitive when firms are risk averse and limited to standard
+      forward contracts, which hedge fixed quantities and incompletely insure demand shocks. To hedge
+      retail obligations, integrated firms buy forward contracts, creating an incentive to raise
+      wholesale price. Using unit-hour auction data, we find integrated firms hold large long
+      positions and bid less competitively than generation-only rivals. Recently introduced
+      load-following contracts allow hedging of quantity risk, intensify competition, and raise welfare.
     </div>
   </div>
 
@@ -185,6 +212,17 @@
 <footer>
   &copy; 2026 Keisuke Ito
 </footer>
+
+<script>
+  // Show/hide a paper's abstract when its "Abstract" link is clicked
+  document.querySelectorAll('.abstract-toggle').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var abs = document.getElementById(link.dataset.target);
+      abs.hidden = !abs.hidden;
+    });
+  });
+</script>
 
 </body>
 </html>
